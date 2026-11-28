@@ -18,6 +18,23 @@ class CarbonacaoService
 
     const TAMANHOS_GARRAFA = [250, 275, 310, 330, 355, 500, 600];
 
+    // Solubilidade do CO₂ em água a 1 atm, K₀ em mol/L·atm: Weiss (1974),
+    // Marine Chemistry 2:203–215, eq. 12 e Tabela I, salinidade 0. Dados de −1 a 40 °C.
+    const WEISS_A1 = -58.0931;
+
+    const WEISS_A2 = 90.5069;
+
+    const WEISS_A3 = 22.2940;
+
+    // Gás ideal nas CNTP: converte mol/L em "volumes" de CO₂. O CO₂ real (~22,26)
+    // fica embutido no fator abaixo, que foi calculado com este valor.
+    const VOLUME_MOLAR_GAS_IDEAL_L = 22.414;
+
+    // Cerveja dissolve menos CO₂ que água: média da razão entre a tabela B do
+    // Carbonation Priming Chart da BYO (47–83 °F) e a água de Weiss. Fora dessa
+    // faixa o fator é extrapolado.
+    const FATOR_SOLUBILIDADE_CERVEJA = 0.960;
+
     public static function calcularPressao(array $input): array
     {
         if ($input['bar'] !== null) {
@@ -50,9 +67,10 @@ class CarbonacaoService
 
     public static function co2Residual(float $tempC): float
     {
-        $tempF = $tempC * 9 / 5 + 32;
+        $tempK = $tempC + 273.15;
+        $k0 = exp(self::WEISS_A1 + self::WEISS_A2 * (100 / $tempK) + self::WEISS_A3 * log($tempK / 100));
 
-        return 3.0378 - (0.050062 * $tempF) + (0.00026555 * ($tempF ** 2));
+        return $k0 * self::VOLUME_MOLAR_GAS_IDEAL_L * self::FATOR_SOLUBILIDADE_CERVEJA;
     }
 
     // Solução recém-misturada (1g de açúcar : 1ml de água, antes de ferver):
