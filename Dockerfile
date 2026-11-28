@@ -32,7 +32,7 @@ COPY . .
 RUN composer dump-autoload --optimize
 
 # ============================================================================
-FROM node:20-alpine AS assets
+FROM node:26-alpine AS assets
 
 WORKDIR /var/www
 COPY package.json package-lock.json ./
@@ -45,7 +45,7 @@ RUN npm run build
 FROM base AS dev
 
 RUN curl -fsSL https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
