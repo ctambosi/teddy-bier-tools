@@ -17,8 +17,8 @@ class PressaoTemperaturaTest extends TestCase
             ->assertOk()
             ->assertJsonStructure(['bar', 'psi']);
 
-        $this->assertEqualsWithDelta(0.8139567202737679, $resposta->json('bar'), 1e-9);
-        $this->assertEqualsWithDelta(11.805444154410372, $resposta->json('psi'), 1e-9);
+        $this->assertEqualsWithDelta(0.7571, $resposta->json('bar'), 0.0005);
+        $this->assertEqualsWithDelta(10.980, $resposta->json('psi'), 0.005);
     }
 
     /** @return array<string, array{string, string}> */

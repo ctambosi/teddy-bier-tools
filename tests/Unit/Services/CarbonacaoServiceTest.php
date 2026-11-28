@@ -31,15 +31,51 @@ class CarbonacaoServiceTest extends TestCase
         $this->assertSame($campo, $resultado['campo_informado']);
     }
 
-    /** @return array<string, array{float, float, float, float}> */
+    /** @return array<string, array{float}> */
+    public static function temperaturasDeReferencia(): array
+    {
+        return ['0 °C' => [0.0], '10 °C' => [10.0], '20 °C' => [20.0]];
+    }
+
+    // Com o CO₂ que o priming estima para a temperatura, a cerveja está em equilíbrio a 1 atm: 0 bar no manômetro.
+    #[DataProvider('temperaturasDeReferencia')]
+    public function test_pressao_de_carbonatacao_zera_no_co2_residual_do_priming(float $tempC): void
+    {
+        $resultado = CarbonacaoService::calcularPressaoCarbonatacao(CarbonacaoService::co2Residual($tempC), $tempC);
+
+        $this->assertEqualsWithDelta(0.0, $resultado['bar'], 1e-9);
+    }
+
+    // Lei de Henry: o dobro do CO₂ a 1 atm pede 2 atm absolutas, 1 atm (1,01325 bar) no manômetro.
+    #[DataProvider('temperaturasDeReferencia')]
+    public function test_pressao_de_carbonatacao_segue_a_lei_de_henry(float $tempC): void
+    {
+        $resultado = CarbonacaoService::calcularPressaoCarbonatacao(2 * CarbonacaoService::co2Residual($tempC), $tempC);
+
+        $this->assertEqualsWithDelta(1.01325, $resultado['bar'], 1e-9);
+    }
+
+    // 1,669 vol a 0 °C é o CO₂ do priming sem pressão nenhuma.
+    public function test_pressao_de_carbonatacao_zera_em_1669_vol_a_0_graus(): void
+    {
+        $resultado = CarbonacaoService::calcularPressaoCarbonatacao(1.669, 0.0);
+
+        $this->assertEqualsWithDelta(0.0, $resultado['bar'], 0.001);
+    }
+
+    /**
+     * Saída de Weiss × 0,960 × pressão absoluta. Os limites do Request (−5 e 50 °C) ficam fora dos dados de Weiss.
+     *
+     * @return array<string, array{float, float, float, float}>
+     */
     public static function caracterizacaoPressaoCarbonatacao(): array
     {
         return [
-            '2,5 vol a 4 °C' => [2.5, 4.0, 0.81395672027376786, 11.805444154410372],
-            '2,4 vol a 10 °C' => [2.4, 10.0, 1.1231253356082695, 16.289555817497614],
+            '2,5 vol a 4 °C' => [2.5, 4.0, 0.7571, 10.980],
+            '2,4 vol a 10 °C' => [2.4, 10.0, 1.0928, 15.850],
             // Abaixo do equilíbrio a pressão manométrica sai negativa.
-            'mínimos 0,5 vol a -5 °C' => [0.5, -5.0, -0.74467204614235594, -10.800554912953164],
-            'máximos 5 vol a 50 °C' => [5.0, 50.0, 10.727651529010032, 155.59143118949498],
+            'mínimos 0,5 vol a -5 °C' => [0.5, -5.0, -0.7662, -11.113],
+            'máximos 5 vol a 50 °C' => [5.0, 50.0, 11.0416, 160.144],
         ];
     }
 
@@ -48,8 +84,8 @@ class CarbonacaoServiceTest extends TestCase
     {
         $resultado = CarbonacaoService::calcularPressaoCarbonatacao($volumeCO2, $tempCelsius);
 
-        $this->assertEqualsWithDelta($bar, $resultado['bar'], 1e-9);
-        $this->assertEqualsWithDelta($psi, $resultado['psi'], 1e-9);
+        $this->assertEqualsWithDelta($bar, $resultado['bar'], 0.0005);
+        $this->assertEqualsWithDelta($psi, $resultado['psi'], 0.005);
     }
 
     /**
