@@ -33,7 +33,7 @@ services:
       - "6380:6379"
 
   node:
-    image: node:20-alpine
+    image: node:26-alpine
     restart: unless-stopped
     working_dir: /var/www
     volumes:
