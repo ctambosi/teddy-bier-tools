@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\AdicaoAlcoolicaRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\AdicaoAlcoolicaRequest;
 use App\Services\AlcoolService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -24,7 +24,7 @@ class AdicaoAlcoolicaController extends Controller
 
     public function calcular(AdicaoAlcoolicaRequest $request): JsonResponse
     {
-        $data   = $request->validated();
+        $data = $request->validated();
         $volume = AlcoolService::calcularAdicaoAlcoolica(
             (float) $data['volume_base'],
             (float) $data['graduacao_alcool'],

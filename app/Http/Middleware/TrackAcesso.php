@@ -20,8 +20,8 @@ class TrackAcesso
         if (
             $ip !== null
             && $request->isMethod('GET')
-            && !$request->is('up')
-            && !$request->is('api/*')
+            && ! $request->is('up')
+            && ! $request->is('api/*')
             && $request->route()?->getName() !== 'contador'
         ) {
             AcessoService::registrar($ip);

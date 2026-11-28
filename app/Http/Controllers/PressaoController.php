@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PressaoRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\PressaoRequest;
 use App\Services\CarbonacaoService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;

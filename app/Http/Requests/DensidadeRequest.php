@@ -11,8 +11,8 @@ class DensidadeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'sg'    => 'nullable|numeric|between:0.8,1.4',
-            'brix'  => 'nullable|numeric|between:0,100',
+            'sg' => 'nullable|numeric|between:0.8,1.4',
+            'brix' => 'nullable|numeric|between:0,100',
             'plato' => 'nullable|numeric|between:0,80',
         ];
     }
@@ -21,7 +21,7 @@ class DensidadeRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $preenchidos = collect(['sg', 'brix', 'plato'])
-                ->filter(fn($f) => $this->filled($f))
+                ->filter(fn ($f) => $this->filled($f))
                 ->count();
 
             if ($preenchidos === 0) {
@@ -35,10 +35,10 @@ class DensidadeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'sg.between'    => 'A densidade SG deve estar entre 0,800 e 1,400.',
-            'brix.between'  => 'O Brix deve estar entre 0 e 100.',
+            'sg.between' => 'A densidade SG deve estar entre 0,800 e 1,400.',
+            'brix.between' => 'O Brix deve estar entre 0 e 100.',
             'plato.between' => 'O Plato deve estar entre 0 e 80.',
-            '*.numeric'     => 'O valor informado não é válido.',
+            '*.numeric' => 'O valor informado não é válido.',
         ];
     }
 }

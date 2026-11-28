@@ -20,10 +20,10 @@ class AbvRequest extends FormRequest
     {
         return [
             'og.required' => 'Informe a densidade original (OG).',
-            'og.between'  => 'A OG deve estar entre 0,800 e 1,400.',
+            'og.between' => 'A OG deve estar entre 0,800 e 1,400.',
             'fg.required' => 'Informe a densidade final (FG).',
-            'fg.between'  => 'A FG deve estar entre 0,800 e 1,400.',
-            '*.numeric'   => 'O valor informado não é válido.',
+            'fg.between' => 'A FG deve estar entre 0,800 e 1,400.',
+            '*.numeric' => 'O valor informado não é válido.',
         ];
     }
 }

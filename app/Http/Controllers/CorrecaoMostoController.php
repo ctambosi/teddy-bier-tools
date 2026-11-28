@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CorrecaoMostoRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\CorrecaoMostoRequest;
 use App\Services\DensidadeService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -24,7 +24,7 @@ class CorrecaoMostoController extends Controller
 
     public function calcular(CorrecaoMostoRequest $request): JsonResponse
     {
-        $data      = $request->validated();
+        $data = $request->validated();
         $resultado = DensidadeService::calcularCorrecaoMosto(
             (float) $data['volume'],
             (float) $data['densidade_atual'],

@@ -27,7 +27,7 @@ class PressaoTemperaturaController extends Controller
         $data = $request->validated();
 
         $resultado = CarbonacaoService::calcularPressaoCarbonatacao(
-            volumeCO2:   (float) $data['volume_co2'],
+            volumeCO2: (float) $data['volume_co2'],
             tempCelsius: (float) $data['temperatura'],
         );
 

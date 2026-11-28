@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\VolumeMostoRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\VolumeMostoRequest;
 use App\Services\EquipamentoService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -24,7 +24,7 @@ class VolumeMostoController extends Controller
 
     public function calcular(VolumeMostoRequest $request): JsonResponse
     {
-        $data   = $request->validated();
+        $data = $request->validated();
         $volume = EquipamentoService::calcularVolumeMosto(
             (float) $data['diametro'],
             (float) $data['altura_liquido'],

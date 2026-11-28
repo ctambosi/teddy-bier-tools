@@ -9,11 +9,11 @@ class CarbonacaoService
     const PSI_POR_BAR = 14.5037738007;
 
     const FATORES_ACUCAR = [
-        'sucrose'         => 3.86,
-        'dextrose_mono'   => 4.48,
+        'sucrose' => 3.86,
+        'dextrose_mono' => 4.48,
         'dextrose_anidra' => 4.07,
-        'dme'             => 5.25,
-        'mel'             => 4.95,
+        'dme' => 5.25,
+        'mel' => 4.95,
     ];
 
     const TAMANHOS_GARRAFA = [250, 275, 310, 330, 355, 500, 600];
@@ -22,15 +22,15 @@ class CarbonacaoService
     {
         if ($input['bar'] !== null) {
             return [
-                'bar'             => $input['bar'],
-                'psi'             => $input['bar'] * self::PSI_POR_BAR,
+                'bar' => $input['bar'],
+                'psi' => $input['bar'] * self::PSI_POR_BAR,
                 'campo_informado' => 'bar',
             ];
         }
 
         return [
-            'bar'             => $input['psi'] / self::PSI_POR_BAR,
-            'psi'             => $input['psi'],
+            'bar' => $input['psi'] / self::PSI_POR_BAR,
+            'psi' => $input['psi'],
             'campo_informado' => 'psi',
         ];
     }
@@ -40,7 +40,7 @@ class CarbonacaoService
         $passo1 = 0.01821 + 0.090115 * exp(-($tempCelsius * 1.8 / 43.11));
         $passo2 = $passo1 * 14.50377;
         $passo3 = $passo1 * 14.695 - 0.003342;
-        $bar    = ($volumeCO2 - $passo3) / $passo2;
+        $bar = ($volumeCO2 - $passo3) / $passo2;
 
         return [
             'bar' => $bar,
@@ -85,15 +85,15 @@ class CarbonacaoService
 
         if ($modo === 'manual') {
             $gramasPorLitro = $gramasPorLitroManual;
-            $resultado      = ['modo' => 'manual', 'tipo_acucar' => $tipoAcucar];
+            $resultado = ['modo' => 'manual', 'tipo_acucar' => $tipoAcucar];
         } else {
-            $co2Residual    = self::co2Residual($tempFermentacao);
-            $co2Adicional   = max(0.0, $targetCO2 - $co2Residual);
+            $co2Residual = self::co2Residual($tempFermentacao);
+            $co2Adicional = max(0.0, $targetCO2 - $co2Residual);
             $gramasPorLitro = $co2Adicional * $fator;
-            $resultado      = [
-                'modo'          => 'co2',
-                'tipo_acucar'   => $tipoAcucar,
-                'co2_residual'  => round($co2Residual, 3),
+            $resultado = [
+                'modo' => 'co2',
+                'tipo_acucar' => $tipoAcucar,
+                'co2_residual' => round($co2Residual, 3),
                 'co2_adicional' => round($co2Adicional, 3),
             ];
         }
@@ -106,12 +106,12 @@ class CarbonacaoService
         if ($volumeLitros !== null && $volumeLitros > 0) {
             $gramasTotal = $gramasPorLitro * $volumeLitros;
 
-            $resultado['gramas_total']                     = round($gramasTotal, 1);
-            $resultado['volume_solucao_sugerido_ml']        = round($gramasTotal / self::CONCENTRACAO_MISTURA_G_POR_ML, 1);
+            $resultado['gramas_total'] = round($gramasTotal, 1);
+            $resultado['volume_solucao_sugerido_ml'] = round($gramasTotal / self::CONCENTRACAO_MISTURA_G_POR_ML, 1);
             // Volume "depois de ferver" coerente com a própria estimativa padrão (0,7 g/ml)
             // usada mais abaixo — preenche os dois campos já na razão que reproduz 0,7 g/ml
             // pela fórmula real, evitando um salto entre a estimativa e o cálculo medido.
-            $resultado['volume_solucao_final_sugerido_ml']  = round($gramasTotal / self::CONCENTRACAO_PADRAO_G_POR_ML, 1);
+            $resultado['volume_solucao_final_sugerido_ml'] = round($gramasTotal / self::CONCENTRACAO_PADRAO_G_POR_ML, 1);
         }
 
         // Se o usuário mediu o volume antes e depois de ferver, calculamos a
@@ -122,27 +122,27 @@ class CarbonacaoService
         // (menos água no mesmo açúcar = solução mais concentrada). Esse
         // cálculo não depende do total do lote. Sem essa medição, usamos a
         // estimativa de referência (solução já reduzida por uma fervura típica).
-        $concentracao     = self::CONCENTRACAO_PADRAO_G_POR_ML;
+        $concentracao = self::CONCENTRACAO_PADRAO_G_POR_ML;
         $concentracaoReal = false;
         if ($volumeSolucaoInicialMl !== null && $volumeSolucaoInicialMl > 0
             && $volumeSolucaoFinalMl !== null && $volumeSolucaoFinalMl > 0) {
-            $concentracao     = self::CONCENTRACAO_MISTURA_G_POR_ML * ($volumeSolucaoInicialMl / $volumeSolucaoFinalMl);
+            $concentracao = self::CONCENTRACAO_MISTURA_G_POR_ML * ($volumeSolucaoInicialMl / $volumeSolucaoFinalMl);
             $concentracaoReal = true;
         }
 
-        $mlPorLitro   = $gramasPorLitro / $concentracao;
+        $mlPorLitro = $gramasPorLitro / $concentracao;
         $distribuicao = [];
         foreach (self::TAMANHOS_GARRAFA as $ml) {
             $distribuicao[] = [
-                'tamanho'    => $ml,
+                'tamanho' => $ml,
                 'ml_solucao' => round($mlPorLitro * $ml / 1000, 1),
             ];
         }
 
-        $resultado['ml_por_litro']          = round($mlPorLitro, 1);
+        $resultado['ml_por_litro'] = round($mlPorLitro, 1);
         $resultado['concentracao_g_por_ml'] = round($concentracao, 4);
-        $resultado['concentracao_real']     = $concentracaoReal;
-        $resultado['distribuicao']          = $distribuicao;
+        $resultado['concentracao_real'] = $concentracaoReal;
+        $resultado['distribuicao'] = $distribuicao;
 
         return $resultado;
     }
