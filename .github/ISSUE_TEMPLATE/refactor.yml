@@ -1,0 +1,25 @@
+name: Refactor
+description: Mudança de estrutura sem mudar comportamento
+labels: [refactor]
+body:
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Motivo
+      description: O que está ruim hoje e o ganho esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo
+      description: Arquivos/módulos envolvidos.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      placeholder: "- [ ] Testes existentes verdes sem alteração"
+    validations:
+      required: true

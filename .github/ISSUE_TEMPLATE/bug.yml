@@ -1,0 +1,31 @@
+name: Bug
+description: Resultado errado, erro ou algo quebrado
+labels: [bug]
+body:
+  - type: input
+    id: ferramenta
+    attributes:
+      label: Ferramenta
+      placeholder: priming
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Valores digitados em cada campo.
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: E de onde vem a expectativa (outra calculadora, livro, medição).
+    validations:
+      required: true

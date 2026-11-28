@@ -1,0 +1,18 @@
+name: Ajuste
+description: Texto, label, layout ou estilo, sem mudar cálculo
+labels: [ajuste]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que ajustar
+      description: Onde (ferramenta/tela) e como deve ficar.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      placeholder: "- [ ] ..."
+    validations:
+      required: true

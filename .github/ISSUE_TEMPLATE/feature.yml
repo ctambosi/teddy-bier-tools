@@ -1,0 +1,35 @@
+name: Feature
+description: Ferramenta nova, comportamento novo ou fórmula nova/alterada
+labels: [feature]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Que necessidade do cervejeiro isto resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: O que a ferramenta faz, em linguagem de cervejeiro (entradas e resultado).
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Lista verificável. Um item por comportamento.
+      placeholder: "- [ ] Ao informar X e Y, mostra Z"
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte da fórmula
+      description: URL ou livro, se já conhecida.
+  - type: textarea
+    id: fora
+    attributes:
+      label: Fora do escopo

@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Property App\\Http\\Middleware\\TrustProxies\:\:\$headers \(int\) does not accept default value of type array\<string, string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Http/Middleware/TrustProxies.php
