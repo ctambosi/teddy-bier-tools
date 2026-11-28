@@ -8,6 +8,9 @@ class CarbonacaoService
 {
     const PSI_POR_BAR = 14.5037738007;
 
+    // Atmosfera padrão, por definição.
+    const BAR_POR_ATM = 1.01325;
+
     const FATORES_ACUCAR = [
         'sucrose' => 3.86,
         'dextrose_mono' => 4.48,
@@ -54,10 +57,9 @@ class CarbonacaoService
 
     public static function calcularPressaoCarbonatacao(float $volumeCO2, float $tempCelsius): array
     {
-        $passo1 = 0.01821 + 0.090115 * exp(-($tempCelsius * 1.8 / 43.11));
-        $passo2 = $passo1 * 14.50377;
-        $passo3 = $passo1 * 14.695 - 0.003342;
-        $bar = ($volumeCO2 - $passo3) / $passo2;
+        // Lei de Henry: co2Residual é o CO₂ a 1 atm absoluta, e o dissolvido cresce na proporção da pressão.
+        $pressaoAbsolutaAtm = $volumeCO2 / self::co2Residual($tempCelsius);
+        $bar = ($pressaoAbsolutaAtm - 1) * self::BAR_POR_ATM;
 
         return [
             'bar' => $bar,
