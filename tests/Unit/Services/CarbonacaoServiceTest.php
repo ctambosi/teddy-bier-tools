@@ -53,25 +53,75 @@ class CarbonacaoServiceTest extends TestCase
     }
 
     /**
-     * Saída atual. Diverge da tabela de CO₂ residual da BYO (ex.: 10 °C → 1,15 vol): ver #32.
+     * Tabela B do Carbonation Priming Chart da BYO (°F → vol de CO₂).
      *
      * @return array<string, array{float, float}>
      */
-    public static function caracterizacaoCo2Residual(): array
+    public static function tabelaByoCo2Residual(): array
+    {
+        $tabela = [
+            47 => 1.21, 50 => 1.15, 53 => 1.09, 56 => 1.04, 59 => 0.988, 62 => 0.940, 65 => 0.894,
+            68 => 0.850, 71 => 0.807, 74 => 0.767, 77 => 0.728, 80 => 0.691, 83 => 0.655,
+        ];
+
+        $casos = [];
+        foreach ($tabela as $tempF => $volumes) {
+            $casos["{$tempF} °F"] = [($tempF - 32) * 5 / 9, $volumes];
+        }
+
+        return $casos;
+    }
+
+    // A curva da BYO não acompanha a da água nas pontas (razão BYO/água de 0,939 a 0,971):
+    // um único fator de cerveja fica a até 0,015 vol da tabela.
+    #[DataProvider('tabelaByoCo2Residual')]
+    public function test_co2_residual_segue_a_tabela_da_byo(float $tempC, float $esperado): void
+    {
+        $this->assertEqualsWithDelta($esperado, CarbonacaoService::co2Residual($tempC), 0.015);
+    }
+
+    /**
+     * Weiss (1974), Marine Chemistry 2:203–215, Tabela II, salinidade 0: K₀ em 10⁻² mol/L·atm.
+     *
+     * @return array<string, array{float, float}>
+     */
+    public static function tabelaWeissCo2Residual(): array
     {
         return [
-            '-5 °C (mínimo)' => [-5.0, 2.02684995],
-            '0 °C' => [0.0, 1.7077392],
-            '10 °C' => [10.0, 1.198575],
-            '20 °C' => [20.0, 0.8614872],
-            '35 °C (máximo)' => [35.0, 0.67849875],
+            '0 °C' => [0.0, 7.758],
+            '10 °C' => [10.0, 5.366],
+            '20 °C' => [20.0, 3.910],
+            '30 °C' => [30.0, 2.983],
+            '34 °C' => [34.0, 2.708],
         ];
     }
 
-    #[DataProvider('caracterizacaoCo2Residual')]
-    public function test_calcula_co2_residual(float $tempC, float $esperado): void
+    #[DataProvider('tabelaWeissCo2Residual')]
+    public function test_co2_residual_segue_a_solubilidade_de_weiss_com_o_fator_de_cerveja(float $tempC, float $k0): void
     {
-        $this->assertEqualsWithDelta($esperado, CarbonacaoService::co2Residual($tempC), 1e-9);
+        // 22,414 L/mol (gás ideal) × 0,960 (fator de cerveja): literais para o teste pegar mudança nas constantes.
+        $esperado = $k0 / 100 * 22.414 * 0.960;
+
+        $this->assertEqualsWithDelta($esperado, CarbonacaoService::co2Residual($tempC), 0.0005);
+    }
+
+    /**
+     * Limites do Request. −5 °C fica fora dos dados de Weiss (−1 a 40 °C): saída da equação extrapolada.
+     *
+     * @return array<string, array{float, float}>
+     */
+    public static function caracterizacaoLimitesCo2Residual(): array
+    {
+        return [
+            '-5 °C (mínimo)' => [-5.0, 2.051],
+            '35 °C (máximo)' => [35.0, 0.569],
+        ];
+    }
+
+    #[DataProvider('caracterizacaoLimitesCo2Residual')]
+    public function test_co2_residual_nos_limites_do_request(float $tempC, float $esperado): void
+    {
+        $this->assertEqualsWithDelta($esperado, CarbonacaoService::co2Residual($tempC), 0.0005);
     }
 
     public function test_priming_modo_co2_com_volume_do_lote(): void
@@ -81,23 +131,23 @@ class CarbonacaoServiceTest extends TestCase
         $this->assertResultado([
             'modo' => 'co2',
             'tipo_acucar' => 'sucrose',
-            'co2_residual' => 0.861,
-            'co2_adicional' => 1.539,
-            'gramas_por_litro' => 5.94,
-            'gramas_total' => 118.8,
-            'volume_solucao_sugerido_ml' => 237.5,
-            'volume_solucao_final_sugerido_ml' => 169.7,
-            'ml_por_litro' => 8.5,
+            'co2_residual' => 0.841,
+            'co2_adicional' => 1.559,
+            'gramas_por_litro' => 6.02,
+            'gramas_total' => 120.3,
+            'volume_solucao_sugerido_ml' => 240.7,
+            'volume_solucao_final_sugerido_ml' => 171.9,
+            'ml_por_litro' => 8.6,
             'concentracao_g_por_ml' => 0.7,
             'concentracao_real' => false,
             'distribuicao' => [
                 ['tamanho' => 250, 'ml_solucao' => 2.1],
-                ['tamanho' => 275, 'ml_solucao' => 2.3],
-                ['tamanho' => 310, 'ml_solucao' => 2.6],
+                ['tamanho' => 275, 'ml_solucao' => 2.4],
+                ['tamanho' => 310, 'ml_solucao' => 2.7],
                 ['tamanho' => 330, 'ml_solucao' => 2.8],
-                ['tamanho' => 355, 'ml_solucao' => 3.0],
-                ['tamanho' => 500, 'ml_solucao' => 4.2],
-                ['tamanho' => 600, 'ml_solucao' => 5.1],
+                ['tamanho' => 355, 'ml_solucao' => 3.1],
+                ['tamanho' => 500, 'ml_solucao' => 4.3],
+                ['tamanho' => 600, 'ml_solucao' => 5.2],
             ],
         ], $resultado);
     }
@@ -106,8 +156,8 @@ class CarbonacaoServiceTest extends TestCase
     {
         $resultado = CarbonacaoService::calcularPriming('co2', 'dme', null, null, 2.4, 20.0);
 
-        $this->assertEqualsWithDelta(8.08, $resultado['gramas_por_litro'], 1e-9);
-        $this->assertEqualsWithDelta(11.5, $resultado['ml_por_litro'], 1e-9);
+        $this->assertEqualsWithDelta(8.18, $resultado['gramas_por_litro'], 1e-9);
+        $this->assertEqualsWithDelta(11.7, $resultado['ml_por_litro'], 1e-9);
         $this->assertArrayNotHasKey('gramas_total', $resultado);
         $this->assertArrayNotHasKey('volume_solucao_sugerido_ml', $resultado);
         $this->assertArrayNotHasKey('volume_solucao_final_sugerido_ml', $resultado);
@@ -117,7 +167,7 @@ class CarbonacaoServiceTest extends TestCase
     {
         $resultado = CarbonacaoService::calcularPriming('co2', 'sucrose', 20.0, null, 0.5, -5.0);
 
-        $this->assertEqualsWithDelta(2.027, $resultado['co2_residual'], 1e-9);
+        $this->assertEqualsWithDelta(2.051, $resultado['co2_residual'], 1e-9);
         $this->assertEqualsWithDelta(0.0, $resultado['co2_adicional'], 1e-9);
         $this->assertEqualsWithDelta(0.0, $resultado['gramas_por_litro'], 1e-9);
         $this->assertEqualsWithDelta(0.0, $resultado['gramas_total'], 1e-9);
@@ -168,11 +218,11 @@ class CarbonacaoServiceTest extends TestCase
     public static function caracterizacaoTipoAcucar(): array
     {
         return [
-            'sacarose' => ['sucrose', 5.94],
-            'dextrose mono' => ['dextrose_mono', 6.89],
-            'dextrose anidra' => ['dextrose_anidra', 6.26],
-            'DME' => ['dme', 8.08],
-            'mel' => ['mel', 7.62],
+            'sacarose' => ['sucrose', 6.02],
+            'dextrose mono' => ['dextrose_mono', 6.98],
+            'dextrose anidra' => ['dextrose_anidra', 6.34],
+            'DME' => ['dme', 8.18],
+            'mel' => ['mel', 7.72],
         ];
     }
 
@@ -198,7 +248,7 @@ class CarbonacaoServiceTest extends TestCase
             ],
             'co2 nos máximos (5 vol, 35 °C)' => [
                 ['co2', 'sucrose', null, null, 5.0, 35.0],
-                ['co2_residual' => 0.678, 'co2_adicional' => 4.322, 'gramas_por_litro' => 16.68, 'ml_por_litro' => 23.8, 'concentracao_g_por_ml' => 0.7],
+                ['co2_residual' => 0.569, 'co2_adicional' => 4.431, 'gramas_por_litro' => 17.1, 'ml_por_litro' => 24.4, 'concentracao_g_por_ml' => 0.7],
             ],
             // Saída atual: o Request aceita 100.000 ml virando 1 ml, o que dá concentração impossível (#34).
             'volumes antes/depois nos extremos' => [

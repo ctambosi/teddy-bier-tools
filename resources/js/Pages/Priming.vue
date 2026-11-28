@@ -378,13 +378,13 @@ function erroField(field) {
                         <div>
                             <p class="text-xs text-green-600">CO₂ residual</p>
                             <p class="text-lg font-semibold text-green-800">{{
-                                    formatarPtBr(resultado.co2_residual, 2)
+                                    formatarPtBr(resultado.co2_residual, 3)
                                 }} vol</p>
                         </div>
                         <div>
                             <p class="text-xs text-green-600">CO₂ a adicionar</p>
                             <p class="text-lg font-semibold text-green-800">{{
-                                    formatarPtBr(resultado.co2_adicional, 2)
+                                    formatarPtBr(resultado.co2_adicional, 3)
                                 }} vol</p>
                         </div>
                     </div>
