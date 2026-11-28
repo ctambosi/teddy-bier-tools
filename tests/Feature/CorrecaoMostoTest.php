@@ -61,8 +61,8 @@ class CorrecaoMostoTest extends TestCase
             ]);
     }
 
-    // Caracterização do bug #33: com as duas densidades vazias, a regra de igualdade também dispara.
-    public function test_tudo_vazio_traz_tambem_o_erro_de_densidades_iguais(): void
+    // Com as duas densidades vazias, a regra de igualdade não pode disparar.
+    public function test_tudo_vazio_nao_traz_o_erro_de_densidades_iguais(): void
     {
         $this->postJson(route('correcao-mosto.calcular'), ['volume' => '', 'densidade_atual' => '', 'densidade_desejada' => ''])
             ->assertStatus(422)
@@ -70,7 +70,28 @@ class CorrecaoMostoTest extends TestCase
                 'volume' => 'Informe o volume do mosto.',
                 'densidade_atual' => 'Informe a densidade atual do mosto.',
                 'densidade_desejada' => 'Informe a densidade desejada.',
-                'geral' => 'A densidade atual já é igual à desejada — nenhuma correção é necessária.',
-            ]);
+            ])
+            ->assertJsonMissingValidationErrors(['geral']);
+    }
+
+    // Só a desejada vazia: a atual "0" não pode virar igualdade com o vazio (0 = 0).
+    public function test_so_desejada_vazia_nao_traz_o_erro_de_densidades_iguais(): void
+    {
+        $this->postJson(route('correcao-mosto.calcular'), ['volume' => '10', 'densidade_atual' => '0', 'densidade_desejada' => ''])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['densidade_desejada' => 'Informe a densidade desejada.'])
+            ->assertJsonMissingValidationErrors(['geral']);
+    }
+
+    // Densidades preenchidas mas inválidas e iguais: o erro de faixa basta, sem a frase de igualdade.
+    public function test_densidades_invalidas_iguais_nao_traz_o_erro_de_densidades_iguais(): void
+    {
+        $this->postJson(route('correcao-mosto.calcular'), ['volume' => '10', 'densidade_atual' => '0', 'densidade_desejada' => '0'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors([
+                'densidade_atual' => 'A densidade atual deve estar entre 1,001 e 1,400.',
+                'densidade_desejada' => 'A densidade desejada deve estar entre 1,001 e 1,400.',
+            ])
+            ->assertJsonMissingValidationErrors(['geral']);
     }
 }

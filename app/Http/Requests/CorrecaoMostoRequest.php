@@ -20,8 +20,13 @@ class CorrecaoMostoRequest extends FormRequest
     public function withValidator($validator): void
     {
         $validator->after(function ($validator) {
-            $atual = (float) $this->input('densidade_atual', 0);
-            $desejada = (float) $this->input('densidade_desejada', 0);
+            // Com erro em alguma densidade (vazia ou fora da faixa), a comparação não diz nada útil.
+            if ($validator->errors()->hasAny(['densidade_atual', 'densidade_desejada'])) {
+                return;
+            }
+
+            $atual = (float) $this->input('densidade_atual');
+            $desejada = (float) $this->input('densidade_desejada');
             if ($atual === $desejada) {
                 $validator->errors()->add(
                     'geral',
