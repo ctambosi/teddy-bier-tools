@@ -19,8 +19,8 @@ class ExtracaoFrioRequest extends FormRequest
     {
         return [
             'gramas.required' => 'Informe a quantidade de malte em gramas.',
-            'gramas.min'      => 'A quantidade deve ser pelo menos 1 grama.',
-            'gramas.numeric'  => 'O valor informado não é válido.',
+            'gramas.min' => 'A quantidade deve ser pelo menos 1 grama.',
+            'gramas.numeric' => 'O valor informado não é válido.',
         ];
     }
 }

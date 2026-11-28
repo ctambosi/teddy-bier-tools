@@ -41,7 +41,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'toolsMetadata' => ToolsMetadata::grouped(),
-            'toolMeta' => fn() => ToolsMetadata::all(),
+            'toolMeta' => fn () => ToolsMetadata::all(),
         ];
     }
 }

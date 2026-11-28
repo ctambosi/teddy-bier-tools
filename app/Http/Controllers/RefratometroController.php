@@ -27,7 +27,7 @@ class RefratometroController extends Controller
         $data = $request->validated();
 
         $sgCorrigido = DensidadeService::corrigirRefratometro(
-            og:          (float) $data['og'],
+            og: (float) $data['og'],
             leituraAtual: (float) $data['leitura_atual'],
         );
 

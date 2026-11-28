@@ -16,20 +16,17 @@ class ToolsMetadata
             ],
             'refratometro' => [
                 'label' => 'Refratômetro',
-                'description' =>
-                    'Corrige a leitura do refratômetro após o início da fermentação.',
+                'description' => 'Corrige a leitura do refratômetro após o início da fermentação.',
                 'categoria' => 'Correções',
             ],
             'correcao-mosto' => [
                 'label' => 'Correção de Densidade do Mosto',
-                'description' =>
-                    'Calcula a água, o açúcar ou o extrato de malte para ajustar o mosto à densidade desejada.',
+                'description' => 'Calcula a água, o açúcar ou o extrato de malte para ajustar o mosto à densidade desejada.',
                 'categoria' => 'Correções',
             ],
             'pressao-temperatura' => [
                 'label' => 'Pressão × Temperatura',
-                'description' =>
-                    'Corrige a pressão a ser regulada no manômetro de acordo com a temperatura da cerveja.',
+                'description' => 'Corrige a pressão a ser regulada no manômetro de acordo com a temperatura da cerveja.',
                 'categoria' => 'Correções',
             ],
             'densidade' => [
@@ -59,8 +56,7 @@ class ToolsMetadata
             ],
             'priming' => [
                 'label' => 'Priming',
-                'description' =>
-                    'Calcula quanto preparar de priming e quanto de solução colocar em cada garrafa.',
+                'description' => 'Calcula quanto preparar de priming e quanto de solução colocar em cada garrafa.',
                 'categoria' => 'Cálculos',
             ],
             'volume-mosto' => [
@@ -76,7 +72,7 @@ class ToolsMetadata
             ],
             'extracao-frio' => [
                 'label' => 'Extração a Frio',
-                'description' => 'Calcula o volume de água por peso de malte para extração de maltes escuros' .
+                'description' => 'Calcula o volume de água por peso de malte para extração de maltes escuros'.
                     ' (Cold Steeping).',
                 'categoria' => 'Cálculos',
             ],
@@ -116,11 +112,12 @@ class ToolsMetadata
                 continue;
             }
             $categoria = $tool['categoria'];
-            if (!isset($grouped[$categoria])) {
+            if (! isset($grouped[$categoria])) {
                 $grouped[$categoria] = [];
             }
             $grouped[$categoria][$key] = $tool;
         }
+
         return $grouped;
     }
 }

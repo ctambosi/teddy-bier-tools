@@ -11,10 +11,10 @@ class AdicaoAlcoolicaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'volume_base'        => 'required|numeric|min:0.001',
-            'graduacao_alcool'   => 'required|numeric|between:0.1,100',
+            'volume_base' => 'required|numeric|min:0.001',
+            'graduacao_alcool' => 'required|numeric|between:0.1,100',
             'graduacao_desejada' => 'required|numeric|between:0.1,100',
-            'unidade'            => 'required|in:ml,L',
+            'unidade' => 'required|in:ml,L',
         ];
     }
 
@@ -35,14 +35,14 @@ class AdicaoAlcoolicaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'volume_base.required'        => 'Informe o volume da base.',
-            'volume_base.min'             => 'O volume deve ser maior que zero.',
-            'graduacao_alcool.required'   => 'Informe a graduação do álcool.',
-            'graduacao_alcool.between'    => 'A graduação deve estar entre 0,1% e 100%.',
+            'volume_base.required' => 'Informe o volume da base.',
+            'volume_base.min' => 'O volume deve ser maior que zero.',
+            'graduacao_alcool.required' => 'Informe a graduação do álcool.',
+            'graduacao_alcool.between' => 'A graduação deve estar entre 0,1% e 100%.',
             'graduacao_desejada.required' => 'Informe a graduação desejada.',
-            'graduacao_desejada.between'  => 'A graduação deve estar entre 0,1% e 100%.',
-            'unidade.required'            => 'Selecione a unidade de medida.',
-            '*.numeric'                   => 'O valor informado não é válido.',
+            'graduacao_desejada.between' => 'A graduação deve estar entre 0,1% e 100%.',
+            'unidade.required' => 'Selecione a unidade de medida.',
+            '*.numeric' => 'O valor informado não é válido.',
         ];
     }
 }

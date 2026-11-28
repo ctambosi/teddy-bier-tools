@@ -11,7 +11,8 @@ class DensidadeService
     // (points per pound per gallon) tradicional multiplicado por 8,3454
     // (fator de conversão lb/gal → kg/L): sacarose 46 PPG, extrato de malte
     // seco (DME) 44 PPG.
-    const POTENCIAL_ACUCAR_GU_KG_L  = 384.0;
+    const POTENCIAL_ACUCAR_GU_KG_L = 384.0;
+
     const POTENCIAL_EXTRATO_GU_KG_L = 367.0;
 
     public static function sgParaBrix(float $sg): float
@@ -38,31 +39,34 @@ class DensidadeService
     {
         if ($input['sg'] !== null) {
             $sg = (float) $input['sg'];
+
             return [
-                'sg'              => $sg,
-                'brix'            => self::sgParaBrix($sg),
-                'plato'           => self::sgParaPlato($sg),
+                'sg' => $sg,
+                'brix' => self::sgParaBrix($sg),
+                'plato' => self::sgParaPlato($sg),
                 'campo_informado' => 'sg',
             ];
         }
 
         if ($input['brix'] !== null) {
             $brix = (float) $input['brix'];
-            $sg   = self::brixParaSg($brix);
+            $sg = self::brixParaSg($brix);
+
             return [
-                'sg'              => $sg,
-                'brix'            => $brix,
-                'plato'           => self::sgParaPlato($sg),
+                'sg' => $sg,
+                'brix' => $brix,
+                'plato' => self::sgParaPlato($sg),
                 'campo_informado' => 'brix',
             ];
         }
 
         $plato = (float) $input['plato'];
-        $sg    = self::platoParaSg($plato);
+        $sg = self::platoParaSg($plato);
+
         return [
-            'sg'              => $sg,
-            'brix'            => self::sgParaBrix($sg),
-            'plato'           => $plato,
+            'sg' => $sg,
+            'brix' => self::sgParaBrix($sg),
+            'plato' => $plato,
             'campo_informado' => 'plato',
         ];
     }
@@ -72,7 +76,7 @@ class DensidadeService
         float $tempCelsius,
         float $calibracaoCelsius = 20.0
     ): float {
-        $tempF       = $tempCelsius * 1.8 + 32;
+        $tempF = $tempCelsius * 1.8 + 32;
         $calibracaoF = $calibracaoCelsius * 1.8 + 32;
 
         return $sg * (self::fatorNBS($tempF) / self::fatorNBS($calibracaoF));
@@ -97,9 +101,9 @@ class DensidadeService
         $ogFinal = 1 + $pontosAcucar + $pontosGrist;
 
         return [
-            'densidade_grist'  => $densidadeGrist,
+            'densidade_grist' => $densidadeGrist,
             'densidade_acucar' => $densidadeAcucar,
-            'og'               => $ogFinal,
+            'og' => $ogFinal,
         ];
     }
 
@@ -109,22 +113,22 @@ class DensidadeService
         float $densidadeDesejada
     ): array {
         if ($densidadeAtual > $densidadeDesejada) {
-            $pontosAtual    = ($densidadeAtual - 1) * 1000;
+            $pontosAtual = ($densidadeAtual - 1) * 1000;
             $pontosDesejado = ($densidadeDesejada - 1) * 1000;
-            $volumeFinal    = $volume * $pontosAtual / $pontosDesejado;
+            $volumeFinal = $volume * $pontosAtual / $pontosDesejado;
 
             return [
-                'tipo'                 => 'agua',
-                'volume_agua_litros'   => $volumeFinal - $volume,
-                'volume_final_litros'  => $volumeFinal,
+                'tipo' => 'agua',
+                'volume_agua_litros' => $volumeFinal - $volume,
+                'volume_final_litros' => $volumeFinal,
             ];
         }
 
         $pontosNecessarios = ($densidadeDesejada - $densidadeAtual) * 1000;
 
         return [
-            'tipo'       => 'fermentavel',
-            'acucar_kg'  => $pontosNecessarios * $volume / self::POTENCIAL_ACUCAR_GU_KG_L,
+            'tipo' => 'fermentavel',
+            'acucar_kg' => $pontosNecessarios * $volume / self::POTENCIAL_ACUCAR_GU_KG_L,
             'extrato_kg' => $pontosNecessarios * $volume / self::POTENCIAL_EXTRATO_GU_KG_L,
         ];
     }
@@ -132,7 +136,7 @@ class DensidadeService
     private static function fatorNBS(float $fahrenheit): float
     {
         return 1.00130346
-            - 0.000134722124   * $fahrenheit
+            - 0.000134722124 * $fahrenheit
             + 0.00000204052596 * $fahrenheit ** 2
             - 0.00000000232820948 * $fahrenheit ** 3;
     }

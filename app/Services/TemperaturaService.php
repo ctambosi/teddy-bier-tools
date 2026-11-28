@@ -20,17 +20,19 @@ class TemperaturaService
     {
         if ($input['celsius'] !== null) {
             $c = (float) $input['celsius'];
+
             return [
-                'celsius'         => $c,
-                'fahrenheit'      => self::celsiusParaFahrenheit($c),
+                'celsius' => $c,
+                'fahrenheit' => self::celsiusParaFahrenheit($c),
                 'campo_informado' => 'celsius',
             ];
         }
 
         $f = (float) $input['fahrenheit'];
+
         return [
-            'celsius'         => self::fahrenheitParaCelsius($f),
-            'fahrenheit'      => $f,
+            'celsius' => self::fahrenheitParaCelsius($f),
+            'fahrenheit' => $f,
             'campo_informado' => 'fahrenheit',
         ];
     }

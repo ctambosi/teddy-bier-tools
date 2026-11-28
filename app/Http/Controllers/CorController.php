@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CorRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\CorRequest;
 use App\Services\CorService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;

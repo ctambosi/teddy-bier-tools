@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\LeveduraRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\LeveduraRequest;
 use App\Services\LeveduraService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -24,7 +24,7 @@ class LeveduraController extends Controller
 
     public function calcular(LeveduraRequest $request): JsonResponse
     {
-        $data   = $request->validated();
+        $data = $request->validated();
         $gramas = LeveduraService::calcularLevedura(
             (float) $data['celulas'],
             (float) $data['concentracao']

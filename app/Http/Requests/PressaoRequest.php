@@ -20,7 +20,7 @@ class PressaoRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $preenchidos = collect(['bar', 'psi'])
-                ->filter(fn($f) => $this->filled($f))
+                ->filter(fn ($f) => $this->filled($f))
                 ->count();
 
             if ($preenchidos === 0) {
@@ -35,7 +35,7 @@ class PressaoRequest extends FormRequest
     {
         return [
             '*.numeric' => 'O valor informado não é válido.',
-            '*.min'     => 'O valor não pode ser negativo.',
+            '*.min' => 'O valor não pode ser negativo.',
         ];
     }
 }

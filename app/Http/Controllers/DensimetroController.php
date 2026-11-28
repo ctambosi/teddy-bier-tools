@@ -27,8 +27,8 @@ class DensimetroController extends Controller
         $data = $request->validated();
 
         $sgCorrigido = DensidadeService::corrigirDensimetro(
-            sg:                (float) $data['sg'],
-            tempCelsius:       (float) $data['temperatura'],
+            sg: (float) $data['sg'],
+            tempCelsius: (float) $data['temperatura'],
             calibracaoCelsius: (float) $data['calibracao'],
         );
 

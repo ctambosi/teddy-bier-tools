@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\DensidadeRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\DensidadeRequest;
 use App\Services\DensidadeService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;

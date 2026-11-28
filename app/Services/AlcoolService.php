@@ -16,12 +16,12 @@ class AlcoolService
         float $graduacaoAlcool,
         float $graduacaoDesejada
     ): array {
-        $volumeTotal     = $quantidade * $graduacaoAlcool / $graduacaoDesejada;
+        $volumeTotal = $quantidade * $graduacaoAlcool / $graduacaoDesejada;
         $volumeAdicionar = $volumeTotal - $quantidade;
 
         return [
             'volume_adicionar' => $volumeAdicionar,
-            'volume_total'     => $volumeTotal,
+            'volume_total' => $volumeTotal,
         ];
     }
 

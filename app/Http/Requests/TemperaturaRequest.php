@@ -11,7 +11,7 @@ class TemperaturaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'celsius'    => 'nullable|numeric|between:-273,1000',
+            'celsius' => 'nullable|numeric|between:-273,1000',
             'fahrenheit' => 'nullable|numeric|between:-459,2000',
         ];
     }
@@ -20,7 +20,7 @@ class TemperaturaRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $preenchidos = collect(['celsius', 'fahrenheit'])
-                ->filter(fn($f) => $this->filled($f))
+                ->filter(fn ($f) => $this->filled($f))
                 ->count();
 
             if ($preenchidos === 0) {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\AbvRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\AbvRequest;
 use App\Services\AlcoolService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -25,7 +25,7 @@ class AbvController extends Controller
     public function calcular(AbvRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $abv  = AlcoolService::calcularAbv((float) $data['og'], (float) $data['fg']);
+        $abv = AlcoolService::calcularAbv((float) $data['og'], (float) $data['fg']);
 
         return response()->json(['abv' => round($abv, 2)]);
     }

@@ -11,8 +11,8 @@ class CorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ebc'      => 'nullable|numeric|min:0',
-            'srm'      => 'nullable|numeric|min:0',
+            'ebc' => 'nullable|numeric|min:0',
+            'srm' => 'nullable|numeric|min:0',
             'lovibond' => 'nullable|numeric|min:0',
         ];
     }
@@ -21,7 +21,7 @@ class CorRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $preenchidos = collect(['ebc', 'srm', 'lovibond'])
-                ->filter(fn($f) => $this->filled($f))
+                ->filter(fn ($f) => $this->filled($f))
                 ->count();
 
             if ($preenchidos === 0) {
@@ -36,7 +36,7 @@ class CorRequest extends FormRequest
     {
         return [
             '*.numeric' => 'O valor informado não é válido.',
-            '*.min'     => 'O valor não pode ser negativo.',
+            '*.min' => 'O valor não pode ser negativo.',
         ];
     }
 }

@@ -14,9 +14,9 @@ class TrackPageView
         $response = $next($request);
 
         // Registra somente requisições GET de páginas Inertia (inicial ou navegação via XHR)
-        if ($request->isMethod('GET') && !$request->is('up') && !$request->is('api/*')) {
+        if ($request->isMethod('GET') && ! $request->is('up') && ! $request->is('api/*')) {
             PageView::create([
-                'page'       => $request->path(),
+                'page' => $request->path(),
                 'route_name' => $request->route()?->getName(),
                 'created_at' => now(),
             ]);

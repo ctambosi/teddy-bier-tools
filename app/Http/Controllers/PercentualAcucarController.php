@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PercentualAcucarRequest;
 use App\Data\ToolsMetadata;
+use App\Http\Requests\PercentualAcucarRequest;
 use App\Services\DensidadeService;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
@@ -24,7 +24,7 @@ class PercentualAcucarController extends Controller
 
     public function calcular(PercentualAcucarRequest $request): JsonResponse
     {
-        $data      = $request->validated();
+        $data = $request->validated();
         $resultado = DensidadeService::calcularPercentualAcucar(
             (float) $data['og'],
             (float) $data['percentual']
